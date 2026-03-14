@@ -1,0 +1,5152 @@
+openapi: 3.1.0
+info:
+  title: easyproject
+  version: 1.0.0
+servers:
+  - url: http://localhost:1111/api
+    description: Development server
+paths:
+  /collections/users:
+    post:
+      summary: Create a new user
+      description: Creates a new user passing the properties in the request body as JSON.
+      tags:
+        - Users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdateusersDto'
+      security: []
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/users'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Validation failed
+                  error:
+                    type: string
+                    example: Bad Request
+                  statusCode:
+                    type: integer
+                    example: 400
+    get:
+      summary: List users
+      description: >-
+        Retrieves a paginated list of users. In addition to the general
+        parameters below, each property of the user can be used as a filter:
+        https://manifest.build/docs/crud#get-a-list-of-items
+      tags:
+        - Users
+      security: []
+      parameters:
+        - name: page
+          in: query
+          description: The page number
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: perPage
+          in: query
+          description: The number of items per page
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - name: orderBy
+          in: query
+          description: The field to order by
+          required: false
+          schema:
+            type: string
+            enum:
+              - name
+              - email
+              - phone
+              - avatar
+              - bio
+              - position
+              - department
+              - isActive
+              - currentOrganizationId
+              - lastLoginAt
+        - name: order
+          in: query
+          description: The order direction
+          required: false
+          schema:
+            type: string
+            enum:
+              - ASC
+              - DESC
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - users
+                - organizations
+                - userOrganizations
+                - tasks
+                - taskHistories
+                - pointsFormulas
+        - name: name_eq
+          in: query
+          description: Get users where name equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: name_neq
+          in: query
+          description: Get users where name does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: name_like
+          in: query
+          description: >-
+            Get users where name contains or matches the specified pattern (use
+            % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: name_in
+          in: query
+          description: >-
+            Get users where name is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: email_eq
+          in: query
+          description: Get users where email equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: email_neq
+          in: query
+          description: Get users where email does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: email_like
+          in: query
+          description: >-
+            Get users where email contains or matches the specified pattern (use
+            % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: email_in
+          in: query
+          description: >-
+            Get users where email is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: phone_eq
+          in: query
+          description: Get users where phone equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: phone_neq
+          in: query
+          description: Get users where phone does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: phone_like
+          in: query
+          description: >-
+            Get users where phone contains or matches the specified pattern (use
+            % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: phone_in
+          in: query
+          description: >-
+            Get users where phone is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: bio_eq
+          in: query
+          description: Get users where bio equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: bio_neq
+          in: query
+          description: Get users where bio does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: bio_like
+          in: query
+          description: >-
+            Get users where bio contains or matches the specified pattern (use %
+            for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: bio_in
+          in: query
+          description: Get users where bio is one of the specified values (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: position_eq
+          in: query
+          description: Get users where position equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: position_neq
+          in: query
+          description: Get users where position does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: position_like
+          in: query
+          description: >-
+            Get users where position contains or matches the specified pattern
+            (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: position_in
+          in: query
+          description: >-
+            Get users where position is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: department_eq
+          in: query
+          description: Get users where department equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: department_neq
+          in: query
+          description: Get users where department does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: department_like
+          in: query
+          description: >-
+            Get users where department contains or matches the specified pattern
+            (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: department_in
+          in: query
+          description: >-
+            Get users where department is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: isActive_eq
+          in: query
+          description: Get users where isActive equals the specified value
+          required: false
+          schema:
+            type: boolean
+        - name: isActive_neq
+          in: query
+          description: Get users where isActive does not equal the specified value
+          required: false
+          schema:
+            type: boolean
+        - name: currentOrganizationId_eq
+          in: query
+          description: Get users where currentOrganizationId equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: currentOrganizationId_neq
+          in: query
+          description: >-
+            Get users where currentOrganizationId does not equal the specified
+            value
+          required: false
+          schema:
+            type: string
+        - name: currentOrganizationId_like
+          in: query
+          description: >-
+            Get users where currentOrganizationId contains or matches the
+            specified pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: currentOrganizationId_in
+          in: query
+          description: >-
+            Get users where currentOrganizationId is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: lastLoginAt_eq
+          in: query
+          description: Get users where lastLoginAt equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: lastLoginAt_neq
+          in: query
+          description: Get users where lastLoginAt does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: lastLoginAt_gt
+          in: query
+          description: Get users where lastLoginAt is greater than the specified value
+          required: false
+          schema:
+            type: string
+        - name: lastLoginAt_gte
+          in: query
+          description: >-
+            Get users where lastLoginAt is greater than or equal to the
+            specified value
+          required: false
+          schema:
+            type: string
+        - name: lastLoginAt_lt
+          in: query
+          description: Get users where lastLoginAt is less than the specified value
+          required: false
+          schema:
+            type: string
+        - name: lastLoginAt_lte
+          in: query
+          description: >-
+            Get users where lastLoginAt is less than or equal to the specified
+            value
+          required: false
+          schema:
+            type: string
+        - name: lastLoginAt_in
+          in: query
+          description: >-
+            Get users where lastLoginAt is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Paginator'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/users'
+  /collections/users/{id}:
+    get:
+      summary: Get a single user
+      description: Retrieves the details of a single user by its ID.
+      tags:
+        - Users
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the user
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - users
+                - organizations
+                - userOrganizations
+                - tasks
+                - taskHistories
+                - pointsFormulas
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/users'
+        '404':
+          description: The user was not found
+    put:
+      summary: Update an existing user (full replace)
+      description: >-
+        Updates a single user by its ID. The properties to update are passed in
+        the request body as JSON. This operation fully replaces the entity and
+        its relations. Leaving a property out will remove it.
+      tags:
+        - Users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdateusersDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the user
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security:
+        - Admin: []
+          users: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/users'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    patch:
+      summary: Update an existing user (partial update)
+      description: >-
+        Updates a single user by its ID. The properties to update are passed in
+        the request body as JSON. This operation partially updates the entity
+        and its relations. Leaving a property out will not remove it.
+      tags:
+        - Users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdateusersDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the user
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security:
+        - Admin: []
+          users: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/users'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    delete:
+      summary: Delete an existing user
+      description: Deletes a single user by its ID.
+      tags:
+        - Users
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the user
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security:
+        - Admin: []
+          users: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/users'
+        '404':
+          description: The user was not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+  /collections/users/select-options:
+    get:
+      summary: List users for select options (admin panel)
+      description: >-
+        Retrieves a list of users for select options. The response is an array
+        of objects with the properties 'id' and 'label'. Used in the admin panel
+        to fill select dropdowns.
+      tags:
+        - Users
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: List of users for select options
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SelectOption'
+  /collections/organizations:
+    post:
+      summary: Create a new organization
+      description: >-
+        Creates a new organization passing the properties in the request body as
+        JSON.
+      tags:
+        - Organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdateorganizationsDto'
+      security: []
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/organizations'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Validation failed
+                  error:
+                    type: string
+                    example: Bad Request
+                  statusCode:
+                    type: integer
+                    example: 400
+    get:
+      summary: List organizations
+      description: >-
+        Retrieves a paginated list of organizations. In addition to the general
+        parameters below, each property of the organization can be used as a
+        filter: https://manifest.build/docs/crud#get-a-list-of-items
+      tags:
+        - Organizations
+      security: []
+      parameters:
+        - name: page
+          in: query
+          description: The page number
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: perPage
+          in: query
+          description: The number of items per page
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - name: orderBy
+          in: query
+          description: The field to order by
+          required: false
+          schema:
+            type: string
+            enum:
+              - name
+              - description
+              - isActive
+        - name: order
+          in: query
+          description: The order direction
+          required: false
+          schema:
+            type: string
+            enum:
+              - ASC
+              - DESC
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - users
+                - userOrganizations
+        - name: name_eq
+          in: query
+          description: Get organizations where name equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: name_neq
+          in: query
+          description: Get organizations where name does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: name_like
+          in: query
+          description: >-
+            Get organizations where name contains or matches the specified
+            pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: name_in
+          in: query
+          description: >-
+            Get organizations where name is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: description_eq
+          in: query
+          description: Get organizations where description equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: description_neq
+          in: query
+          description: >-
+            Get organizations where description does not equal the specified
+            value
+          required: false
+          schema:
+            type: string
+        - name: description_like
+          in: query
+          description: >-
+            Get organizations where description contains or matches the
+            specified pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: description_in
+          in: query
+          description: >-
+            Get organizations where description is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: isActive_eq
+          in: query
+          description: Get organizations where isActive equals the specified value
+          required: false
+          schema:
+            type: boolean
+        - name: isActive_neq
+          in: query
+          description: Get organizations where isActive does not equal the specified value
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Paginator'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/organizations'
+  /collections/organizations/{id}:
+    get:
+      summary: Get a single organization
+      description: Retrieves the details of a single organization by its ID.
+      tags:
+        - Organizations
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the organization
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - users
+                - userOrganizations
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/organizations'
+        '404':
+          description: The organization was not found
+    put:
+      summary: Update an existing organization (full replace)
+      description: >-
+        Updates a single organization by its ID. The properties to update are
+        passed in the request body as JSON. This operation fully replaces the
+        entity and its relations. Leaving a property out will remove it.
+      tags:
+        - Organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdateorganizationsDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the organization
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security:
+        - Admin: []
+          users: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/organizations'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    patch:
+      summary: Update an existing organization (partial update)
+      description: >-
+        Updates a single organization by its ID. The properties to update are
+        passed in the request body as JSON. This operation partially updates the
+        entity and its relations. Leaving a property out will not remove it.
+      tags:
+        - Organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdateorganizationsDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the organization
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security:
+        - Admin: []
+          users: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/organizations'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    delete:
+      summary: Delete an existing organization
+      description: Deletes a single organization by its ID.
+      tags:
+        - Organizations
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the organization
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security:
+        - Admin: []
+          users: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/organizations'
+        '404':
+          description: The organization was not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+  /collections/organizations/select-options:
+    get:
+      summary: List organizations for select options (admin panel)
+      description: >-
+        Retrieves a list of organizations for select options. The response is an
+        array of objects with the properties 'id' and 'label'. Used in the admin
+        panel to fill select dropdowns.
+      tags:
+        - Organizations
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: List of organizations for select options
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SelectOption'
+  /collections/user-organizations:
+    post:
+      summary: Create a new userOrganization
+      description: >-
+        Creates a new userOrganization passing the properties in the request
+        body as JSON.
+      tags:
+        - UserOrganizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdateuserOrganizationsDto'
+      security: []
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/userOrganizations'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Validation failed
+                  error:
+                    type: string
+                    example: Bad Request
+                  statusCode:
+                    type: integer
+                    example: 400
+    get:
+      summary: List userOrganizations
+      description: >-
+        Retrieves a paginated list of userOrganizations. In addition to the
+        general parameters below, each property of the userOrganization can be
+        used as a filter: https://manifest.build/docs/crud#get-a-list-of-items
+      tags:
+        - UserOrganizations
+      security: []
+      parameters:
+        - name: page
+          in: query
+          description: The page number
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: perPage
+          in: query
+          description: The number of items per page
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - name: orderBy
+          in: query
+          description: The field to order by
+          required: false
+          schema:
+            type: string
+            enum:
+              - role
+              - permissions
+              - joinedAt
+              - isActive
+              - isPending
+        - name: order
+          in: query
+          description: The order direction
+          required: false
+          schema:
+            type: string
+            enum:
+              - ASC
+              - DESC
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - users
+                - organizations
+        - name: role_eq
+          in: query
+          description: Get userOrganizations where role equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: role_neq
+          in: query
+          description: Get userOrganizations where role does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: role_in
+          in: query
+          description: >-
+            Get userOrganizations where role is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: permissions_eq
+          in: query
+          description: Get userOrganizations where permissions equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: permissions_neq
+          in: query
+          description: >-
+            Get userOrganizations where permissions does not equal the specified
+            value
+          required: false
+          schema:
+            type: string
+        - name: permissions_like
+          in: query
+          description: >-
+            Get userOrganizations where permissions contains or matches the
+            specified pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: permissions_in
+          in: query
+          description: >-
+            Get userOrganizations where permissions is one of the specified
+            values (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: joinedAt_eq
+          in: query
+          description: Get userOrganizations where joinedAt equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: joinedAt_neq
+          in: query
+          description: >-
+            Get userOrganizations where joinedAt does not equal the specified
+            value
+          required: false
+          schema:
+            type: string
+        - name: joinedAt_gt
+          in: query
+          description: >-
+            Get userOrganizations where joinedAt is greater than the specified
+            value
+          required: false
+          schema:
+            type: string
+        - name: joinedAt_gte
+          in: query
+          description: >-
+            Get userOrganizations where joinedAt is greater than or equal to the
+            specified value
+          required: false
+          schema:
+            type: string
+        - name: joinedAt_lt
+          in: query
+          description: >-
+            Get userOrganizations where joinedAt is less than the specified
+            value
+          required: false
+          schema:
+            type: string
+        - name: joinedAt_lte
+          in: query
+          description: >-
+            Get userOrganizations where joinedAt is less than or equal to the
+            specified value
+          required: false
+          schema:
+            type: string
+        - name: joinedAt_in
+          in: query
+          description: >-
+            Get userOrganizations where joinedAt is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: isActive_eq
+          in: query
+          description: Get userOrganizations where isActive equals the specified value
+          required: false
+          schema:
+            type: boolean
+        - name: isActive_neq
+          in: query
+          description: >-
+            Get userOrganizations where isActive does not equal the specified
+            value
+          required: false
+          schema:
+            type: boolean
+        - name: isPending_eq
+          in: query
+          description: Get userOrganizations where isPending equals the specified value
+          required: false
+          schema:
+            type: boolean
+        - name: isPending_neq
+          in: query
+          description: >-
+            Get userOrganizations where isPending does not equal the specified
+            value
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Paginator'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/userOrganizations'
+  /collections/user-organizations/{id}:
+    get:
+      summary: Get a single userOrganization
+      description: Retrieves the details of a single userOrganization by its ID.
+      tags:
+        - UserOrganizations
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the userOrganization
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - users
+                - organizations
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/userOrganizations'
+        '404':
+          description: The userOrganization was not found
+    put:
+      summary: Update an existing userOrganization (full replace)
+      description: >-
+        Updates a single userOrganization by its ID. The properties to update
+        are passed in the request body as JSON. This operation fully replaces
+        the entity and its relations. Leaving a property out will remove it.
+      tags:
+        - UserOrganizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdateuserOrganizationsDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the userOrganization
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security:
+        - null
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/userOrganizations'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    patch:
+      summary: Update an existing userOrganization (partial update)
+      description: >-
+        Updates a single userOrganization by its ID. The properties to update
+        are passed in the request body as JSON. This operation partially updates
+        the entity and its relations. Leaving a property out will not remove it.
+      tags:
+        - UserOrganizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdateuserOrganizationsDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the userOrganization
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security:
+        - null
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/userOrganizations'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    delete:
+      summary: Delete an existing userOrganization
+      description: Deletes a single userOrganization by its ID.
+      tags:
+        - UserOrganizations
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the userOrganization
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/userOrganizations'
+        '404':
+          description: The userOrganization was not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+  /collections/user-organizations/select-options:
+    get:
+      summary: List userOrganizations for select options (admin panel)
+      description: >-
+        Retrieves a list of userOrganizations for select options. The response
+        is an array of objects with the properties 'id' and 'label'. Used in the
+        admin panel to fill select dropdowns.
+      tags:
+        - UserOrganizations
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: List of userOrganizations for select options
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SelectOption'
+  /collections/projects:
+    post:
+      summary: Create a new project
+      description: >-
+        Creates a new project passing the properties in the request body as
+        JSON.
+      tags:
+        - Projects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdateprojectsDto'
+      security: []
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/projects'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Validation failed
+                  error:
+                    type: string
+                    example: Bad Request
+                  statusCode:
+                    type: integer
+                    example: 400
+    get:
+      summary: List projects
+      description: >-
+        Retrieves a paginated list of projects. In addition to the general
+        parameters below, each property of the project can be used as a filter:
+        https://manifest.build/docs/crud#get-a-list-of-items
+      tags:
+        - Projects
+      security: []
+      parameters:
+        - name: page
+          in: query
+          description: The page number
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: perPage
+          in: query
+          description: The number of items per page
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - name: orderBy
+          in: query
+          description: The field to order by
+          required: false
+          schema:
+            type: string
+            enum:
+              - name
+              - identifier
+              - description
+              - projectLead
+              - startTime
+              - endTime
+              - members
+              - priority
+              - status
+        - name: order
+          in: query
+          description: The order direction
+          required: false
+          schema:
+            type: string
+            enum:
+              - ASC
+              - DESC
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - pointsFormulas
+                - tasks
+        - name: name_eq
+          in: query
+          description: Get projects where name equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: name_neq
+          in: query
+          description: Get projects where name does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: name_like
+          in: query
+          description: >-
+            Get projects where name contains or matches the specified pattern
+            (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: name_in
+          in: query
+          description: >-
+            Get projects where name is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: identifier_eq
+          in: query
+          description: Get projects where identifier equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: identifier_neq
+          in: query
+          description: Get projects where identifier does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: identifier_like
+          in: query
+          description: >-
+            Get projects where identifier contains or matches the specified
+            pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: identifier_in
+          in: query
+          description: >-
+            Get projects where identifier is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: description_eq
+          in: query
+          description: Get projects where description equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: description_neq
+          in: query
+          description: Get projects where description does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: description_like
+          in: query
+          description: >-
+            Get projects where description contains or matches the specified
+            pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: description_in
+          in: query
+          description: >-
+            Get projects where description is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: projectLead_eq
+          in: query
+          description: Get projects where projectLead equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: projectLead_neq
+          in: query
+          description: Get projects where projectLead does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: projectLead_like
+          in: query
+          description: >-
+            Get projects where projectLead contains or matches the specified
+            pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: projectLead_in
+          in: query
+          description: >-
+            Get projects where projectLead is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: startTime_eq
+          in: query
+          description: Get projects where startTime equals the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: startTime_neq
+          in: query
+          description: Get projects where startTime does not equal the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: startTime_gt
+          in: query
+          description: Get projects where startTime is greater than the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: startTime_gte
+          in: query
+          description: >-
+            Get projects where startTime is greater than or equal to the
+            specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: startTime_lt
+          in: query
+          description: Get projects where startTime is less than the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: startTime_lte
+          in: query
+          description: >-
+            Get projects where startTime is less than or equal to the specified
+            value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: startTime_in
+          in: query
+          description: >-
+            Get projects where startTime is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: endTime_eq
+          in: query
+          description: Get projects where endTime equals the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: endTime_neq
+          in: query
+          description: Get projects where endTime does not equal the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: endTime_gt
+          in: query
+          description: Get projects where endTime is greater than the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: endTime_gte
+          in: query
+          description: >-
+            Get projects where endTime is greater than or equal to the specified
+            value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: endTime_lt
+          in: query
+          description: Get projects where endTime is less than the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: endTime_lte
+          in: query
+          description: >-
+            Get projects where endTime is less than or equal to the specified
+            value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: endTime_in
+          in: query
+          description: >-
+            Get projects where endTime is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: members_eq
+          in: query
+          description: Get projects where members equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: members_neq
+          in: query
+          description: Get projects where members does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: members_like
+          in: query
+          description: >-
+            Get projects where members contains or matches the specified pattern
+            (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: members_in
+          in: query
+          description: >-
+            Get projects where members is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: priority_eq
+          in: query
+          description: Get projects where priority equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: priority_neq
+          in: query
+          description: Get projects where priority does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: priority_in
+          in: query
+          description: >-
+            Get projects where priority is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: status_eq
+          in: query
+          description: Get projects where status equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: status_neq
+          in: query
+          description: Get projects where status does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: status_in
+          in: query
+          description: >-
+            Get projects where status is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Paginator'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/projects'
+  /collections/projects/{id}:
+    get:
+      summary: Get a single project
+      description: Retrieves the details of a single project by its ID.
+      tags:
+        - Projects
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the project
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - pointsFormulas
+                - tasks
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/projects'
+        '404':
+          description: The project was not found
+    put:
+      summary: Update an existing project (full replace)
+      description: >-
+        Updates a single project by its ID. The properties to update are passed
+        in the request body as JSON. This operation fully replaces the entity
+        and its relations. Leaving a property out will remove it.
+      tags:
+        - Projects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdateprojectsDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the project
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/projects'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    patch:
+      summary: Update an existing project (partial update)
+      description: >-
+        Updates a single project by its ID. The properties to update are passed
+        in the request body as JSON. This operation partially updates the entity
+        and its relations. Leaving a property out will not remove it.
+      tags:
+        - Projects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdateprojectsDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the project
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/projects'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    delete:
+      summary: Delete an existing project
+      description: Deletes a single project by its ID.
+      tags:
+        - Projects
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the project
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/projects'
+        '404':
+          description: The project was not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+  /collections/projects/select-options:
+    get:
+      summary: List projects for select options (admin panel)
+      description: >-
+        Retrieves a list of projects for select options. The response is an
+        array of objects with the properties 'id' and 'label'. Used in the admin
+        panel to fill select dropdowns.
+      tags:
+        - Projects
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: List of projects for select options
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SelectOption'
+  /collections/tasks:
+    post:
+      summary: Create a new task
+      description: Creates a new task passing the properties in the request body as JSON.
+      tags:
+        - Tasks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdatetasksDto'
+      security: []
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tasks'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Validation failed
+                  error:
+                    type: string
+                    example: Bad Request
+                  statusCode:
+                    type: integer
+                    example: 400
+    get:
+      summary: List tasks
+      description: >-
+        Retrieves a paginated list of tasks. In addition to the general
+        parameters below, each property of the task can be used as a filter:
+        https://manifest.build/docs/crud#get-a-list-of-items
+      tags:
+        - Tasks
+      security: []
+      parameters:
+        - name: page
+          in: query
+          description: The page number
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: perPage
+          in: query
+          description: The number of items per page
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - name: orderBy
+          in: query
+          description: The field to order by
+          required: false
+          schema:
+            type: string
+            enum:
+              - title
+              - taskType
+              - assignee
+              - startTime
+              - endTime
+              - priority
+              - status
+              - description
+              - parentTaskId
+              - subtaskIds
+              - progress
+              - icon
+              - attachments
+        - name: order
+          in: query
+          description: The order direction
+          required: false
+          schema:
+            type: string
+            enum:
+              - ASC
+              - DESC
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - projects
+                - users
+                - taskHistories
+        - name: title_eq
+          in: query
+          description: Get tasks where title equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: title_neq
+          in: query
+          description: Get tasks where title does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: title_like
+          in: query
+          description: >-
+            Get tasks where title contains or matches the specified pattern (use
+            % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: title_in
+          in: query
+          description: >-
+            Get tasks where title is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: taskType_eq
+          in: query
+          description: Get tasks where taskType equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: taskType_neq
+          in: query
+          description: Get tasks where taskType does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: taskType_in
+          in: query
+          description: >-
+            Get tasks where taskType is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: assignee_eq
+          in: query
+          description: Get tasks where assignee equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: assignee_neq
+          in: query
+          description: Get tasks where assignee does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: assignee_like
+          in: query
+          description: >-
+            Get tasks where assignee contains or matches the specified pattern
+            (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: assignee_in
+          in: query
+          description: >-
+            Get tasks where assignee is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: startTime_eq
+          in: query
+          description: Get tasks where startTime equals the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: startTime_neq
+          in: query
+          description: Get tasks where startTime does not equal the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: startTime_gt
+          in: query
+          description: Get tasks where startTime is greater than the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: startTime_gte
+          in: query
+          description: >-
+            Get tasks where startTime is greater than or equal to the specified
+            value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: startTime_lt
+          in: query
+          description: Get tasks where startTime is less than the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: startTime_lte
+          in: query
+          description: >-
+            Get tasks where startTime is less than or equal to the specified
+            value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: startTime_in
+          in: query
+          description: >-
+            Get tasks where startTime is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: endTime_eq
+          in: query
+          description: Get tasks where endTime equals the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: endTime_neq
+          in: query
+          description: Get tasks where endTime does not equal the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: endTime_gt
+          in: query
+          description: Get tasks where endTime is greater than the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: endTime_gte
+          in: query
+          description: >-
+            Get tasks where endTime is greater than or equal to the specified
+            value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: endTime_lt
+          in: query
+          description: Get tasks where endTime is less than the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: endTime_lte
+          in: query
+          description: Get tasks where endTime is less than or equal to the specified value
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: endTime_in
+          in: query
+          description: >-
+            Get tasks where endTime is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: priority_eq
+          in: query
+          description: Get tasks where priority equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: priority_neq
+          in: query
+          description: Get tasks where priority does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: priority_in
+          in: query
+          description: >-
+            Get tasks where priority is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: status_eq
+          in: query
+          description: Get tasks where status equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: status_neq
+          in: query
+          description: Get tasks where status does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: status_in
+          in: query
+          description: >-
+            Get tasks where status is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: description_eq
+          in: query
+          description: Get tasks where description equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: description_neq
+          in: query
+          description: Get tasks where description does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: description_like
+          in: query
+          description: >-
+            Get tasks where description contains or matches the specified
+            pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: description_in
+          in: query
+          description: >-
+            Get tasks where description is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: parentTaskId_eq
+          in: query
+          description: Get tasks where parentTaskId equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: parentTaskId_neq
+          in: query
+          description: Get tasks where parentTaskId does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: parentTaskId_like
+          in: query
+          description: >-
+            Get tasks where parentTaskId contains or matches the specified
+            pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: parentTaskId_in
+          in: query
+          description: >-
+            Get tasks where parentTaskId is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: subtaskIds_eq
+          in: query
+          description: Get tasks where subtaskIds equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: subtaskIds_neq
+          in: query
+          description: Get tasks where subtaskIds does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: subtaskIds_like
+          in: query
+          description: >-
+            Get tasks where subtaskIds contains or matches the specified pattern
+            (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: subtaskIds_in
+          in: query
+          description: >-
+            Get tasks where subtaskIds is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: progress_eq
+          in: query
+          description: Get tasks where progress equals the specified value
+          required: false
+          schema:
+            type: number
+        - name: progress_neq
+          in: query
+          description: Get tasks where progress does not equal the specified value
+          required: false
+          schema:
+            type: number
+        - name: progress_gt
+          in: query
+          description: Get tasks where progress is greater than the specified value
+          required: false
+          schema:
+            type: number
+        - name: progress_gte
+          in: query
+          description: >-
+            Get tasks where progress is greater than or equal to the specified
+            value
+          required: false
+          schema:
+            type: number
+        - name: progress_lt
+          in: query
+          description: Get tasks where progress is less than the specified value
+          required: false
+          schema:
+            type: number
+        - name: progress_lte
+          in: query
+          description: >-
+            Get tasks where progress is less than or equal to the specified
+            value
+          required: false
+          schema:
+            type: number
+        - name: progress_in
+          in: query
+          description: >-
+            Get tasks where progress is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: icon_eq
+          in: query
+          description: Get tasks where icon equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: icon_neq
+          in: query
+          description: Get tasks where icon does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: icon_like
+          in: query
+          description: >-
+            Get tasks where icon contains or matches the specified pattern (use
+            % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: icon_in
+          in: query
+          description: >-
+            Get tasks where icon is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: attachments_eq
+          in: query
+          description: Get tasks where attachments equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: attachments_neq
+          in: query
+          description: Get tasks where attachments does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: attachments_like
+          in: query
+          description: >-
+            Get tasks where attachments contains or matches the specified
+            pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: attachments_in
+          in: query
+          description: >-
+            Get tasks where attachments is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Paginator'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/tasks'
+  /collections/tasks/{id}:
+    get:
+      summary: Get a single task
+      description: Retrieves the details of a single task by its ID.
+      tags:
+        - Tasks
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the task
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - projects
+                - users
+                - taskHistories
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tasks'
+        '404':
+          description: The task was not found
+    put:
+      summary: Update an existing task (full replace)
+      description: >-
+        Updates a single task by its ID. The properties to update are passed in
+        the request body as JSON. This operation fully replaces the entity and
+        its relations. Leaving a property out will remove it.
+      tags:
+        - Tasks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdatetasksDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the task
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tasks'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    patch:
+      summary: Update an existing task (partial update)
+      description: >-
+        Updates a single task by its ID. The properties to update are passed in
+        the request body as JSON. This operation partially updates the entity
+        and its relations. Leaving a property out will not remove it.
+      tags:
+        - Tasks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdatetasksDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the task
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tasks'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    delete:
+      summary: Delete an existing task
+      description: Deletes a single task by its ID.
+      tags:
+        - Tasks
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the task
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security:
+        - Admin: []
+          users: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tasks'
+        '404':
+          description: The task was not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+  /collections/tasks/select-options:
+    get:
+      summary: List tasks for select options (admin panel)
+      description: >-
+        Retrieves a list of tasks for select options. The response is an array
+        of objects with the properties 'id' and 'label'. Used in the admin panel
+        to fill select dropdowns.
+      tags:
+        - Tasks
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: List of tasks for select options
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SelectOption'
+  /collections/task-histories:
+    post:
+      summary: Create a new taskHistory
+      description: >-
+        Creates a new taskHistory passing the properties in the request body as
+        JSON.
+      tags:
+        - TaskHistories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdatetaskHistoriesDto'
+      security: []
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/taskHistories'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Validation failed
+                  error:
+                    type: string
+                    example: Bad Request
+                  statusCode:
+                    type: integer
+                    example: 400
+    get:
+      summary: List taskHistories
+      description: >-
+        Retrieves a paginated list of taskHistories. In addition to the general
+        parameters below, each property of the taskHistory can be used as a
+        filter: https://manifest.build/docs/crud#get-a-list-of-items
+      tags:
+        - TaskHistories
+      security: []
+      parameters:
+        - name: page
+          in: query
+          description: The page number
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: perPage
+          in: query
+          description: The number of items per page
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - name: orderBy
+          in: query
+          description: The field to order by
+          required: false
+          schema:
+            type: string
+            enum:
+              - taskId
+              - action
+              - description
+              - comment
+              - commentImages
+              - createdTime
+        - name: order
+          in: query
+          description: The order direction
+          required: false
+          schema:
+            type: string
+            enum:
+              - ASC
+              - DESC
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - tasks
+                - users
+        - name: taskId_eq
+          in: query
+          description: Get taskHistories where taskId equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: taskId_neq
+          in: query
+          description: Get taskHistories where taskId does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: taskId_like
+          in: query
+          description: >-
+            Get taskHistories where taskId contains or matches the specified
+            pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: taskId_in
+          in: query
+          description: >-
+            Get taskHistories where taskId is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: action_eq
+          in: query
+          description: Get taskHistories where action equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: action_neq
+          in: query
+          description: Get taskHistories where action does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: action_in
+          in: query
+          description: >-
+            Get taskHistories where action is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: description_eq
+          in: query
+          description: Get taskHistories where description equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: description_neq
+          in: query
+          description: >-
+            Get taskHistories where description does not equal the specified
+            value
+          required: false
+          schema:
+            type: string
+        - name: description_like
+          in: query
+          description: >-
+            Get taskHistories where description contains or matches the
+            specified pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: description_in
+          in: query
+          description: >-
+            Get taskHistories where description is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: comment_eq
+          in: query
+          description: Get taskHistories where comment equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: comment_neq
+          in: query
+          description: Get taskHistories where comment does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: comment_like
+          in: query
+          description: >-
+            Get taskHistories where comment contains or matches the specified
+            pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: comment_in
+          in: query
+          description: >-
+            Get taskHistories where comment is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: createdTime_eq
+          in: query
+          description: Get taskHistories where createdTime equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: createdTime_neq
+          in: query
+          description: >-
+            Get taskHistories where createdTime does not equal the specified
+            value
+          required: false
+          schema:
+            type: string
+        - name: createdTime_gt
+          in: query
+          description: >-
+            Get taskHistories where createdTime is greater than the specified
+            value
+          required: false
+          schema:
+            type: string
+        - name: createdTime_gte
+          in: query
+          description: >-
+            Get taskHistories where createdTime is greater than or equal to the
+            specified value
+          required: false
+          schema:
+            type: string
+        - name: createdTime_lt
+          in: query
+          description: Get taskHistories where createdTime is less than the specified value
+          required: false
+          schema:
+            type: string
+        - name: createdTime_lte
+          in: query
+          description: >-
+            Get taskHistories where createdTime is less than or equal to the
+            specified value
+          required: false
+          schema:
+            type: string
+        - name: createdTime_in
+          in: query
+          description: >-
+            Get taskHistories where createdTime is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Paginator'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/taskHistories'
+  /collections/task-histories/{id}:
+    get:
+      summary: Get a single taskHistory
+      description: Retrieves the details of a single taskHistory by its ID.
+      tags:
+        - TaskHistories
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the taskHistory
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - tasks
+                - users
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/taskHistories'
+        '404':
+          description: The taskHistory was not found
+    put:
+      summary: Update an existing taskHistory (full replace)
+      description: >-
+        Updates a single taskHistory by its ID. The properties to update are
+        passed in the request body as JSON. This operation fully replaces the
+        entity and its relations. Leaving a property out will remove it.
+      tags:
+        - TaskHistories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdatetaskHistoriesDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the taskHistory
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security:
+        - null
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/taskHistories'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    patch:
+      summary: Update an existing taskHistory (partial update)
+      description: >-
+        Updates a single taskHistory by its ID. The properties to update are
+        passed in the request body as JSON. This operation partially updates the
+        entity and its relations. Leaving a property out will not remove it.
+      tags:
+        - TaskHistories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdatetaskHistoriesDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the taskHistory
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security:
+        - null
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/taskHistories'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    delete:
+      summary: Delete an existing taskHistory
+      description: Deletes a single taskHistory by its ID.
+      tags:
+        - TaskHistories
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the taskHistory
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security:
+        - null
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/taskHistories'
+        '404':
+          description: The taskHistory was not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+  /collections/task-histories/select-options:
+    get:
+      summary: List taskHistories for select options (admin panel)
+      description: >-
+        Retrieves a list of taskHistories for select options. The response is an
+        array of objects with the properties 'id' and 'label'. Used in the admin
+        panel to fill select dropdowns.
+      tags:
+        - TaskHistories
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: List of taskHistories for select options
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SelectOption'
+  /collections/points-formulas:
+    post:
+      summary: Create a new pointsFormula
+      description: >-
+        Creates a new pointsFormula passing the properties in the request body
+        as JSON.
+      tags:
+        - PointsFormulas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdatepointsFormulasDto'
+      security: []
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/pointsFormulas'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Validation failed
+                  error:
+                    type: string
+                    example: Bad Request
+                  statusCode:
+                    type: integer
+                    example: 400
+    get:
+      summary: List pointsFormulas
+      description: >-
+        Retrieves a paginated list of pointsFormulas. In addition to the general
+        parameters below, each property of the pointsFormula can be used as a
+        filter: https://manifest.build/docs/crud#get-a-list-of-items
+      tags:
+        - PointsFormulas
+      security: []
+      parameters:
+        - name: page
+          in: query
+          description: The page number
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: perPage
+          in: query
+          description: The number of items per page
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - name: orderBy
+          in: query
+          description: The field to order by
+          required: false
+          schema:
+            type: string
+            enum:
+              - name
+              - description
+              - formula
+              - isActive
+              - createdBy
+        - name: order
+          in: query
+          description: The order direction
+          required: false
+          schema:
+            type: string
+            enum:
+              - ASC
+              - DESC
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - users
+                - projects
+        - name: name_eq
+          in: query
+          description: Get pointsFormulas where name equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: name_neq
+          in: query
+          description: Get pointsFormulas where name does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: name_like
+          in: query
+          description: >-
+            Get pointsFormulas where name contains or matches the specified
+            pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: name_in
+          in: query
+          description: >-
+            Get pointsFormulas where name is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: description_eq
+          in: query
+          description: Get pointsFormulas where description equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: description_neq
+          in: query
+          description: >-
+            Get pointsFormulas where description does not equal the specified
+            value
+          required: false
+          schema:
+            type: string
+        - name: description_like
+          in: query
+          description: >-
+            Get pointsFormulas where description contains or matches the
+            specified pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: description_in
+          in: query
+          description: >-
+            Get pointsFormulas where description is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: formula_eq
+          in: query
+          description: Get pointsFormulas where formula equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: formula_neq
+          in: query
+          description: Get pointsFormulas where formula does not equal the specified value
+          required: false
+          schema:
+            type: string
+        - name: formula_like
+          in: query
+          description: >-
+            Get pointsFormulas where formula contains or matches the specified
+            pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: formula_in
+          in: query
+          description: >-
+            Get pointsFormulas where formula is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+        - name: isActive_eq
+          in: query
+          description: Get pointsFormulas where isActive equals the specified value
+          required: false
+          schema:
+            type: boolean
+        - name: isActive_neq
+          in: query
+          description: Get pointsFormulas where isActive does not equal the specified value
+          required: false
+          schema:
+            type: boolean
+        - name: createdBy_eq
+          in: query
+          description: Get pointsFormulas where createdBy equals the specified value
+          required: false
+          schema:
+            type: string
+        - name: createdBy_neq
+          in: query
+          description: >-
+            Get pointsFormulas where createdBy does not equal the specified
+            value
+          required: false
+          schema:
+            type: string
+        - name: createdBy_like
+          in: query
+          description: >-
+            Get pointsFormulas where createdBy contains or matches the specified
+            pattern (use % for wildcards)
+          required: false
+          schema:
+            type: string
+        - name: createdBy_in
+          in: query
+          description: >-
+            Get pointsFormulas where createdBy is one of the specified values
+            (comma-separated)
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Paginator'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/pointsFormulas'
+  /collections/points-formulas/{id}:
+    get:
+      summary: Get a single pointsFormula
+      description: Retrieves the details of a single pointsFormula by its ID.
+      tags:
+        - PointsFormulas
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the pointsFormula
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+        - name: relations
+          in: query
+          description: >-
+            The relations to include. For several relations, use a
+            comma-separated list
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - users
+                - projects
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/pointsFormulas'
+        '404':
+          description: The pointsFormula was not found
+    put:
+      summary: Update an existing pointsFormula (full replace)
+      description: >-
+        Updates a single pointsFormula by its ID. The properties to update are
+        passed in the request body as JSON. This operation fully replaces the
+        entity and its relations. Leaving a property out will remove it.
+      tags:
+        - PointsFormulas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdatepointsFormulasDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the pointsFormula
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/pointsFormulas'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    patch:
+      summary: Update an existing pointsFormula (partial update)
+      description: >-
+        Updates a single pointsFormula by its ID. The properties to update are
+        passed in the request body as JSON. This operation partially updates the
+        entity and its relations. Leaving a property out will not remove it.
+      tags:
+        - PointsFormulas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUpdatepointsFormulasDto'
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the pointsFormula
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/pointsFormulas'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Item not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+    delete:
+      summary: Delete an existing pointsFormula
+      description: Deletes a single pointsFormula by its ID.
+      tags:
+        - PointsFormulas
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the pointsFormula
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/pointsFormulas'
+        '404':
+          description: The pointsFormula was not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Not Found
+                  error:
+                    type: string
+                    example: Not Found
+                  statusCode:
+                    type: integer
+                    example: 404
+  /collections/points-formulas/select-options:
+    get:
+      summary: List pointsFormulas for select options (admin panel)
+      description: >-
+        Retrieves a list of pointsFormulas for select options. The response is
+        an array of objects with the properties 'id' and 'label'. Used in the
+        admin panel to fill select dropdowns.
+      tags:
+        - PointsFormulas
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: List of pointsFormulas for select options
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SelectOption'
+  /manifest:
+    get:
+      summary: Get the manifest
+      description: Retrieves the manifest of the application.
+      tags:
+        - Manifest
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: The manifest of the application.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppManifest'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  error:
+                    type: string
+                  statusCode:
+                    type: number
+              example:
+                message: Forbidden resource
+                error: Forbidden
+                statusCode: 403
+  /manifest/entities/users:
+    get:
+      summary: Get the user manifest
+      description: Retrieves the manifest of the user entity with all its properties.
+      tags:
+        - Manifest
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: The manifest of the user entity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityManifest'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  error:
+                    type: string
+                  statusCode:
+                    type: number
+              example:
+                message: Forbidden resource
+                error: Forbidden
+                statusCode: 403
+  /manifest/entities/organizations:
+    get:
+      summary: Get the organization manifest
+      description: >-
+        Retrieves the manifest of the organization entity with all its
+        properties.
+      tags:
+        - Manifest
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: The manifest of the organization entity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityManifest'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  error:
+                    type: string
+                  statusCode:
+                    type: number
+              example:
+                message: Forbidden resource
+                error: Forbidden
+                statusCode: 403
+  /manifest/entities/user-organizations:
+    get:
+      summary: Get the userOrganization manifest
+      description: >-
+        Retrieves the manifest of the userOrganization entity with all its
+        properties.
+      tags:
+        - Manifest
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: The manifest of the userOrganization entity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityManifest'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  error:
+                    type: string
+                  statusCode:
+                    type: number
+              example:
+                message: Forbidden resource
+                error: Forbidden
+                statusCode: 403
+  /manifest/entities/projects:
+    get:
+      summary: Get the project manifest
+      description: Retrieves the manifest of the project entity with all its properties.
+      tags:
+        - Manifest
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: The manifest of the project entity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityManifest'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  error:
+                    type: string
+                  statusCode:
+                    type: number
+              example:
+                message: Forbidden resource
+                error: Forbidden
+                statusCode: 403
+  /manifest/entities/tasks:
+    get:
+      summary: Get the task manifest
+      description: Retrieves the manifest of the task entity with all its properties.
+      tags:
+        - Manifest
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: The manifest of the task entity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityManifest'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  error:
+                    type: string
+                  statusCode:
+                    type: number
+              example:
+                message: Forbidden resource
+                error: Forbidden
+                statusCode: 403
+  /manifest/entities/task-histories:
+    get:
+      summary: Get the taskHistory manifest
+      description: >-
+        Retrieves the manifest of the taskHistory entity with all its
+        properties.
+      tags:
+        - Manifest
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: The manifest of the taskHistory entity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityManifest'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  error:
+                    type: string
+                  statusCode:
+                    type: number
+              example:
+                message: Forbidden resource
+                error: Forbidden
+                statusCode: 403
+  /manifest/entities/points-formulas:
+    get:
+      summary: Get the pointsFormula manifest
+      description: >-
+        Retrieves the manifest of the pointsFormula entity with all its
+        properties.
+      tags:
+        - Manifest
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: The manifest of the pointsFormula entity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityManifest'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  error:
+                    type: string
+                  statusCode:
+                    type: number
+              example:
+                message: Forbidden resource
+                error: Forbidden
+                statusCode: 403
+  /auth/users/login:
+    post:
+      summary: Login as a user
+      description: Logs in as a user.
+      tags:
+        - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+              required:
+                - email
+                - password
+            example:
+              email: example@manifest.build
+              password: password
+      responses:
+        '200':
+          description: Successful login
+          content: &ref_0
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+              example:
+                token: >-
+                  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJlbnRpdHlTbHVnIjoidHJhaW5lcnMiLCJpYXQiOjE3NTA4NjUyNjB9.8KRlyPPlNWvHDc_yaocqrqYBhAzAyn5PvyCKyvUUCM4
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  statusCode:
+                    type: number
+                  message:
+                    type: array
+                    items:
+                      type: string
+                  error:
+                    type: string
+              example:
+                message:
+                  - password should not be empty
+                statusCode: 400
+                error: Bad Request
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  statusCode:
+                    type: number
+                  message:
+                    type: string
+              example:
+                message: Invalid email or password
+                statusCode: 401
+  /auth/users/me:
+    get:
+      summary: Get current user
+      description: Get current user.
+      tags:
+        - Auth
+      security:
+        - users: []
+      responses:
+        '200':
+          description: Successful request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/users'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  statusCode:
+                    type: number
+                  message:
+                    type: string
+                  error:
+                    type: string
+              example:
+                message: Forbidden resource
+                error: Forbidden
+                statusCode: 403
+  /auth/users/signup:
+    post:
+      summary: Signup as user
+      description: Signs up as user.
+      tags:
+        - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+              required:
+                - email
+                - password
+            example:
+              email: user@example.com
+              password: password
+      responses:
+        '200':
+          description: Successful signup
+          content: *ref_0
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  statusCode:
+                    type: number
+                  message:
+                    type: array
+                    items:
+                      type: string
+                  error:
+                    type: string
+              example:
+                message:
+                  - password should not be empty
+                statusCode: 400
+                error: Bad Request
+  /auth/admins/login:
+    post:
+      summary: Login as a admin
+      description: Logs in as a admin.
+      tags:
+        - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+              required:
+                - email
+                - password
+            example:
+              email: example@manifest.build
+              password: password
+      responses:
+        '200':
+          description: Successful login
+          content: *ref_0
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  statusCode:
+                    type: number
+                  message:
+                    type: array
+                    items:
+                      type: string
+                  error:
+                    type: string
+              example:
+                message:
+                  - password should not be empty
+                statusCode: 400
+                error: Bad Request
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  statusCode:
+                    type: number
+                  message:
+                    type: string
+              example:
+                message: Invalid email or password
+                statusCode: 401
+  /auth/admins/me:
+    get:
+      summary: Get current admin
+      description: Get current admin.
+      tags:
+        - Auth
+      security:
+        - Admin: []
+      responses:
+        '200':
+          description: Successful request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Admin'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  statusCode:
+                    type: number
+                  message:
+                    type: string
+                  error:
+                    type: string
+              example:
+                message: Forbidden resource
+                error: Forbidden
+                statusCode: 403
+  /endpoints/cascade/{table}/{id}:
+    delete:
+      summary: cascade
+      description: 级联删除数据
+      tags:
+        - Dynamic endpoints
+      security:
+        - Admin: []
+          users: []
+      parameters:
+        - name: table
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+components:
+  schemas:
+    users:
+      type: object
+      description: users entity schema
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the entity
+          format: uuid
+          example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
+        email:
+          type: string
+          description: The email property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        password:
+          type: string
+          description: The password property of the entity (password)
+          example: '********'
+          nullable: true
+        name:
+          type: string
+          description: The name property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        phone:
+          type: string
+          description: The phone property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        avatar:
+          description: The avatar property of the entity (image)
+          type: object
+          additionalProperties: false
+          example:
+            small: https://example.com/image-small.jpg
+            medium: https://example.com/image-medium.jpg
+          required:
+            - small
+            - medium
+          properties:
+            small:
+              type: string
+              format: uri
+              description: Image URL for size small
+              example: https://example.com/image-small.jpg
+            medium:
+              type: string
+              format: uri
+              description: Image URL for size medium
+              example: https://example.com/image-medium.jpg
+        bio:
+          type: string
+          description: The bio property of the entity (text)
+          example: >-
+            This is a longer text example that might span multiple lines and
+            contain more detailed information.
+          nullable: true
+        position:
+          type: string
+          description: The position property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        department:
+          type: string
+          description: The department property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        isActive:
+          type: boolean
+          description: The isActive property of the entity (boolean)
+          example: true
+          nullable: true
+        currentOrganizationId:
+          type: string
+          description: The currentOrganizationId property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        lastLoginAt:
+          type: string
+          format: date-time
+          description: The lastLoginAt property of the entity (timestamp)
+          example: '2024-01-15T10:30:00Z'
+          nullable: true
+        users:
+          type: object
+          description: Single users entity
+          $ref: '#/components/schemas/users'
+        organizations:
+          type: array
+          description: Array of organizations entities
+          items:
+            $ref: '#/components/schemas/organizations'
+        userOrganizations:
+          type: array
+          description: Array of userOrganizations entities
+          items:
+            $ref: '#/components/schemas/userOrganizations'
+        tasks:
+          type: array
+          description: Array of tasks entities
+          items:
+            $ref: '#/components/schemas/tasks'
+        taskHistories:
+          type: array
+          description: Array of taskHistories entities
+          items:
+            $ref: '#/components/schemas/taskHistories'
+        pointsFormulas:
+          type: array
+          description: Array of pointsFormulas entities
+          items:
+            $ref: '#/components/schemas/pointsFormulas'
+    organizations:
+      type: object
+      description: organizations entity schema
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the entity
+          format: uuid
+          example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
+        name:
+          type: string
+          description: The name property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        description:
+          type: string
+          description: The description property of the entity (text)
+          example: >-
+            This is a longer text example that might span multiple lines and
+            contain more detailed information.
+          nullable: true
+        isActive:
+          type: boolean
+          description: The isActive property of the entity (boolean)
+          example: true
+          nullable: true
+        users:
+          type: object
+          description: Single users entity
+          $ref: '#/components/schemas/users'
+        userOrganizations:
+          type: array
+          description: Array of userOrganizations entities
+          items:
+            $ref: '#/components/schemas/userOrganizations'
+    userOrganizations:
+      type: object
+      description: userOrganizations entity schema
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the entity
+          format: uuid
+          example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
+        role:
+          type: string
+          description: The role property of the entity (choice)
+          enum: &ref_1
+            - owner
+            - admin
+            - member
+            - viewer
+          example: owner
+        permissions:
+          type: string
+          description: The permissions property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        joinedAt:
+          type: string
+          format: date-time
+          description: The joinedAt property of the entity (timestamp)
+          example: '2024-01-15T10:30:00Z'
+          nullable: true
+        isActive:
+          type: boolean
+          description: The isActive property of the entity (boolean)
+          example: true
+          nullable: true
+        isPending:
+          type: boolean
+          description: The isPending property of the entity (boolean)
+          example: true
+          nullable: true
+        users:
+          type: object
+          description: Single users entity
+          $ref: '#/components/schemas/users'
+        organizations:
+          type: object
+          description: Single organizations entity
+          $ref: '#/components/schemas/organizations'
+    projects:
+      type: object
+      description: projects entity schema
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the entity
+          format: uuid
+          example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
+        name:
+          type: string
+          description: The name property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        identifier:
+          type: string
+          description: The identifier property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        description:
+          type: string
+          description: The description property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        projectLead:
+          type: string
+          description: The projectLead property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        startTime:
+          type: string
+          format: date
+          description: The startTime property of the entity (date)
+          example: '2024-01-15'
+          nullable: true
+        endTime:
+          type: string
+          format: date
+          description: The endTime property of the entity (date)
+          example: '2024-01-15'
+          nullable: true
+        members:
+          type: string
+          description: The members property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        priority:
+          type: string
+          description: The priority property of the entity (choice)
+          enum: &ref_2
+            - low
+            - medium
+            - high
+            - urgent
+          example: low
+        status:
+          type: string
+          description: The status property of the entity (choice)
+          enum: &ref_3
+            - todo
+            - inProgress
+            - done
+            - blocked
+            - cancelled
+            - closed
+          example: todo
+        pointsFormulas:
+          type: object
+          description: Single pointsFormulas entity
+          $ref: '#/components/schemas/pointsFormulas'
+        tasks:
+          type: array
+          description: Array of tasks entities
+          items:
+            $ref: '#/components/schemas/tasks'
+    tasks:
+      type: object
+      description: tasks entity schema
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the entity
+          format: uuid
+          example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
+        title:
+          type: string
+          description: The title property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        taskType:
+          type: string
+          description: The taskType property of the entity (choice)
+          enum: &ref_4
+            - task
+            - bug
+          example: task
+        assignee:
+          type: string
+          description: The assignee property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        startTime:
+          type: string
+          format: date
+          description: The startTime property of the entity (date)
+          example: '2024-01-15'
+          nullable: true
+        endTime:
+          type: string
+          format: date
+          description: The endTime property of the entity (date)
+          example: '2024-01-15'
+          nullable: true
+        priority:
+          type: string
+          description: The priority property of the entity (choice)
+          enum: &ref_5
+            - low
+            - medium
+            - high
+            - urgent
+          example: low
+        status:
+          type: string
+          description: The status property of the entity (choice)
+          enum: &ref_6
+            - todo
+            - inProgress
+            - done
+            - blocked
+            - cancelled
+            - closed
+          example: todo
+        description:
+          type: string
+          description: The description property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        parentTaskId:
+          type: string
+          description: The parentTaskId property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        subtaskIds:
+          type: string
+          description: The subtaskIds property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        progress:
+          type: integer
+          description: The progress property of the entity (number)
+          example: 42
+          format: float
+          nullable: true
+        icon:
+          type: string
+          description: The icon property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        attachments:
+          type: string
+          description: The attachments property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        projects:
+          type: object
+          description: Single projects entity
+          $ref: '#/components/schemas/projects'
+        users:
+          type: object
+          description: Single users entity
+          $ref: '#/components/schemas/users'
+        taskHistories:
+          type: array
+          description: Array of taskHistories entities
+          items:
+            $ref: '#/components/schemas/taskHistories'
+    taskHistories:
+      type: object
+      description: taskHistories entity schema
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the entity
+          format: uuid
+          example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
+        taskId:
+          type: string
+          description: The taskId property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        action:
+          type: string
+          description: The action property of the entity (choice)
+          enum: &ref_7
+            - create
+            - update
+            - assign
+            - statusChange
+            - priorityChange
+            - addComment
+            - delete
+          example: create
+        description:
+          type: string
+          description: The description property of the entity (text)
+          example: >-
+            This is a longer text example that might span multiple lines and
+            contain more detailed information.
+          nullable: true
+        comment:
+          type: string
+          description: The comment property of the entity (richText)
+          example: >-
+            <p>This is <strong>rich text</strong> with <em>HTML formatting</em>
+            and <a href="https://example.com">links</a>.</p>
+          nullable: true
+        commentImages:
+          description: The commentImages property of the entity (image)
+          type: object
+          additionalProperties: false
+          example:
+            thumbnail: https://example.com/image-thumbnail.jpg
+            medium: https://example.com/image-medium.jpg
+          required:
+            - thumbnail
+            - medium
+          properties:
+            thumbnail:
+              type: string
+              format: uri
+              description: Image URL for size thumbnail
+              example: https://example.com/image-thumbnail.jpg
+            medium:
+              type: string
+              format: uri
+              description: Image URL for size medium
+              example: https://example.com/image-medium.jpg
+        createdTime:
+          type: string
+          format: date-time
+          description: The createdTime property of the entity (timestamp)
+          example: '2024-01-15T10:30:00Z'
+          nullable: true
+        tasks:
+          type: object
+          description: Single tasks entity
+          $ref: '#/components/schemas/tasks'
+        users:
+          type: object
+          description: Single users entity
+          $ref: '#/components/schemas/users'
+    pointsFormulas:
+      type: object
+      description: pointsFormulas entity schema
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the entity
+          format: uuid
+          example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
+        name:
+          type: string
+          description: The name property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        description:
+          type: string
+          description: The description property of the entity (text)
+          example: >-
+            This is a longer text example that might span multiple lines and
+            contain more detailed information.
+          nullable: true
+        formula:
+          type: string
+          description: The formula property of the entity (text)
+          example: >-
+            This is a longer text example that might span multiple lines and
+            contain more detailed information.
+          nullable: true
+        isActive:
+          type: boolean
+          description: The isActive property of the entity (boolean)
+          example: true
+          nullable: true
+        createdBy:
+          type: string
+          description: The createdBy property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        users:
+          type: object
+          description: Single users entity
+          $ref: '#/components/schemas/users'
+        projects:
+          type: array
+          description: Array of projects entities
+          items:
+            $ref: '#/components/schemas/projects'
+    CreateUpdateusersDto:
+      type: object
+      description: CreateUpdateusersDto entity schema
+      properties:
+        email:
+          type: string
+          description: The email property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        password:
+          type: string
+          description: The password property of the entity (password)
+          example: '********'
+          nullable: true
+        name:
+          type: string
+          description: The name property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        phone:
+          type: string
+          description: The phone property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        avatar:
+          description: The avatar property of the entity (image)
+          type: object
+          additionalProperties: false
+          example:
+            small: https://example.com/image-small.jpg
+            medium: https://example.com/image-medium.jpg
+          required:
+            - small
+            - medium
+          properties:
+            small:
+              type: string
+              format: uri
+              description: Image URL for size small
+              example: https://example.com/image-small.jpg
+            medium:
+              type: string
+              format: uri
+              description: Image URL for size medium
+              example: https://example.com/image-medium.jpg
+        bio:
+          type: string
+          description: The bio property of the entity (text)
+          example: >-
+            This is a longer text example that might span multiple lines and
+            contain more detailed information.
+          nullable: true
+        position:
+          type: string
+          description: The position property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        department:
+          type: string
+          description: The department property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        isActive:
+          type: boolean
+          description: The isActive property of the entity (boolean)
+          example: true
+          nullable: true
+        currentOrganizationId:
+          type: string
+          description: The currentOrganizationId property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        lastLoginAt:
+          type: string
+          format: date-time
+          description: The lastLoginAt property of the entity (timestamp)
+          example: '2024-01-15T10:30:00Z'
+          nullable: true
+        usersId:
+          type: string
+          description: ID of the usersId entity
+          format: uuid
+          example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+    CreateUpdateorganizationsDto:
+      type: object
+      description: CreateUpdateorganizationsDto entity schema
+      properties:
+        name:
+          type: string
+          description: The name property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        description:
+          type: string
+          description: The description property of the entity (text)
+          example: >-
+            This is a longer text example that might span multiple lines and
+            contain more detailed information.
+          nullable: true
+        isActive:
+          type: boolean
+          description: The isActive property of the entity (boolean)
+          example: true
+          nullable: true
+        usersId:
+          type: string
+          description: ID of the usersId entity
+          format: uuid
+          example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+    CreateUpdateuserOrganizationsDto:
+      type: object
+      description: CreateUpdateuserOrganizationsDto entity schema
+      properties:
+        role:
+          type: string
+          description: The role property of the entity (choice)
+          enum: *ref_1
+          example: owner
+        permissions:
+          type: string
+          description: The permissions property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        joinedAt:
+          type: string
+          format: date-time
+          description: The joinedAt property of the entity (timestamp)
+          example: '2024-01-15T10:30:00Z'
+          nullable: true
+        isActive:
+          type: boolean
+          description: The isActive property of the entity (boolean)
+          example: true
+          nullable: true
+        isPending:
+          type: boolean
+          description: The isPending property of the entity (boolean)
+          example: true
+          nullable: true
+        usersId:
+          type: string
+          description: ID of the usersId entity
+          format: uuid
+          example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+        organizationsId:
+          type: string
+          description: ID of the organizationsId entity
+          format: uuid
+          example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+    CreateUpdateprojectsDto:
+      type: object
+      description: CreateUpdateprojectsDto entity schema
+      properties:
+        name:
+          type: string
+          description: The name property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        identifier:
+          type: string
+          description: The identifier property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        description:
+          type: string
+          description: The description property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        projectLead:
+          type: string
+          description: The projectLead property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        startTime:
+          type: string
+          format: date
+          description: The startTime property of the entity (date)
+          example: '2024-01-15'
+          nullable: true
+        endTime:
+          type: string
+          format: date
+          description: The endTime property of the entity (date)
+          example: '2024-01-15'
+          nullable: true
+        members:
+          type: string
+          description: The members property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        priority:
+          type: string
+          description: The priority property of the entity (choice)
+          enum: *ref_2
+          example: low
+        status:
+          type: string
+          description: The status property of the entity (choice)
+          enum: *ref_3
+          example: todo
+        pointsFormulasId:
+          type: string
+          description: ID of the pointsFormulasId entity
+          format: uuid
+          example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+    CreateUpdatetasksDto:
+      type: object
+      description: CreateUpdatetasksDto entity schema
+      properties:
+        title:
+          type: string
+          description: The title property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        taskType:
+          type: string
+          description: The taskType property of the entity (choice)
+          enum: *ref_4
+          example: task
+        assignee:
+          type: string
+          description: The assignee property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        startTime:
+          type: string
+          format: date
+          description: The startTime property of the entity (date)
+          example: '2024-01-15'
+          nullable: true
+        endTime:
+          type: string
+          format: date
+          description: The endTime property of the entity (date)
+          example: '2024-01-15'
+          nullable: true
+        priority:
+          type: string
+          description: The priority property of the entity (choice)
+          enum: *ref_5
+          example: low
+        status:
+          type: string
+          description: The status property of the entity (choice)
+          enum: *ref_6
+          example: todo
+        description:
+          type: string
+          description: The description property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        parentTaskId:
+          type: string
+          description: The parentTaskId property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        subtaskIds:
+          type: string
+          description: The subtaskIds property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        progress:
+          type: integer
+          description: The progress property of the entity (number)
+          example: 42
+          format: float
+          nullable: true
+        icon:
+          type: string
+          description: The icon property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        attachments:
+          type: string
+          description: The attachments property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        projectsId:
+          type: string
+          description: ID of the projectsId entity
+          format: uuid
+          example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+        usersId:
+          type: string
+          description: ID of the usersId entity
+          format: uuid
+          example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+    CreateUpdatetaskHistoriesDto:
+      type: object
+      description: CreateUpdatetaskHistoriesDto entity schema
+      properties:
+        taskId:
+          type: string
+          description: The taskId property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        action:
+          type: string
+          description: The action property of the entity (choice)
+          enum: *ref_7
+          example: create
+        description:
+          type: string
+          description: The description property of the entity (text)
+          example: >-
+            This is a longer text example that might span multiple lines and
+            contain more detailed information.
+          nullable: true
+        comment:
+          type: string
+          description: The comment property of the entity (richText)
+          example: >-
+            <p>This is <strong>rich text</strong> with <em>HTML formatting</em>
+            and <a href="https://example.com">links</a>.</p>
+          nullable: true
+        commentImages:
+          description: The commentImages property of the entity (image)
+          type: object
+          additionalProperties: false
+          example:
+            thumbnail: https://example.com/image-thumbnail.jpg
+            medium: https://example.com/image-medium.jpg
+          required:
+            - thumbnail
+            - medium
+          properties:
+            thumbnail:
+              type: string
+              format: uri
+              description: Image URL for size thumbnail
+              example: https://example.com/image-thumbnail.jpg
+            medium:
+              type: string
+              format: uri
+              description: Image URL for size medium
+              example: https://example.com/image-medium.jpg
+        createdTime:
+          type: string
+          format: date-time
+          description: The createdTime property of the entity (timestamp)
+          example: '2024-01-15T10:30:00Z'
+          nullable: true
+        tasksId:
+          type: string
+          description: ID of the tasksId entity
+          format: uuid
+          example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+        usersId:
+          type: string
+          description: ID of the usersId entity
+          format: uuid
+          example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+    CreateUpdatepointsFormulasDto:
+      type: object
+      description: CreateUpdatepointsFormulasDto entity schema
+      properties:
+        name:
+          type: string
+          description: The name property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        description:
+          type: string
+          description: The description property of the entity (text)
+          example: >-
+            This is a longer text example that might span multiple lines and
+            contain more detailed information.
+          nullable: true
+        formula:
+          type: string
+          description: The formula property of the entity (text)
+          example: >-
+            This is a longer text example that might span multiple lines and
+            contain more detailed information.
+          nullable: true
+        isActive:
+          type: boolean
+          description: The isActive property of the entity (boolean)
+          example: true
+          nullable: true
+        createdBy:
+          type: string
+          description: The createdBy property of the entity (string)
+          example: This is a simple string example.
+          nullable: true
+        usersId:
+          type: string
+          description: ID of the usersId entity
+          format: uuid
+          example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+    Paginator:
+      type: object
+      description: >-
+        A paginated response object, containing an array of data and pagination
+        information.
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+        currentPage:
+          type: integer
+          example: 1
+        lastPage:
+          type: integer
+          example: 20
+        from:
+          type: integer
+          example: 1
+        to:
+          type: integer
+          example: 10
+        total:
+          type: integer
+          example: 200
+        perPage:
+          type: integer
+          example: 10
+      required:
+        - data
+        - currentPage
+        - lastPage
+        - from
+        - to
+        - total
+        - perPage
+    SelectOption:
+      type: object
+      description: >-
+        A small object representing a selectable option. Useful for dropdowns in
+        admin panels.
+      properties:
+        id:
+          type: number
+        label:
+          type: string
+      required:
+        - id
+        - label
+    AppManifest:
+      type: object
+      description: >-
+        The manifest of the application, containing metadata and entities. Gives
+        an overview of the application structure.
+      properties:
+        name:
+          type: string
+        entities:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/EntityManifest'
+    EntityManifest:
+      type: object
+      description: >-
+        The manifest of an entity, containing its properties and relationships.
+        Provides a detailed structure of the entity.
+      properties:
+        className:
+          type: string
+        nameSingular:
+          type: string
+        namePlural:
+          type: string
+        slug:
+          type: string
+        mainProp:
+          type: string
+        seedCount:
+          type: number
+        belongsTo:
+          type: array
+          items:
+            $ref: '#/components/schemas/RelationshipManifest'
+        properties:
+          type: array
+          items:
+            $ref: '#/components/schemas/PropertyManifest'
+      required:
+        - className
+        - nameSingular
+        - namePlural
+        - slug
+        - mainProp
+        - seedCount
+    RelationshipManifest:
+      type: object
+      description: >-
+        The manifest of a relationship between entities, describing how they are
+        connected.
+      properties:
+        name:
+          type: string
+        entity:
+          type: string
+        eager:
+          type: boolean
+      required:
+        - name
+        - entity
+    PropertyManifest:
+      type: object
+      description: >-
+        The manifest of a property of an entity, describing its type and
+        characteristics.
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+      required:
+        - name
+        - type
+  securitySchemes:
+    Admin:
+      type: http
+      scheme: bearer
+      name: Admin auth
+      bearerFormat: JWT
+      description: >-
+        Authentication for Admin entity. Use POST /auth/admins/login to get a
+        token.
+    users:
+      type: http
+      scheme: bearer
+      name: users auth
+      bearerFormat: JWT
+      description: >-
+        Authentication for user entity. Use POST /auth/users/login to get a
+        token.

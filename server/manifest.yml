@@ -1,0 +1,169 @@
+name: easyproject
+entities:
+  # 用户实体
+  users:
+    authenticable: true
+    properties:
+      - { name: name, type: string, validation: { required: true } }
+      - { name: email, type: string, validation: { required: true } }
+      - { name: phone, type: string }
+      - { name: avatar, type: image, options: { sizes: { small: { height: 40, width: 40 }, medium: { height: 80, width: 80 } } } }
+      - { name: bio, type: text }
+      - { name: position, type: string }
+      - { name: department, type: string }
+      - { name: isActive, type: boolean, default: true }
+      - { name: currentOrganizationId, type: string }
+      - { name: lastLoginAt, type: timestamp }
+    belongsTo:
+      - users
+    policies:
+      read:
+        - access: public
+      create:
+        - access: public
+      update:
+        - { access: restricted, allow: users, condition: self }
+      delete:
+        - { access: restricted, allow: users, condition: self }
+
+  # 组织实体
+  organizations:
+    properties:
+      - { name: name, type: string, validation: { required: true } }
+      - { name: description, type: text }
+      - { name: isActive, type: boolean, default: true }
+    belongsTo:
+      - users
+    policies:
+      read:
+        - access: public
+      create:
+        - access: public
+      update:
+        - { access: restricted, allow: users, condition: self }
+      delete:
+        - { access: restricted, allow: users, condition: self }
+
+  # 用户组织成员关系表
+  userOrganizations:
+    properties:
+      - { name: role, type: choice, options: { values: [owner, admin, member, viewer] }, default: member }
+      - { name: permissions, type: string }
+      - { name: joinedAt, type: timestamp }
+      - { name: isActive, type: boolean, default: true }
+      - { name: isPending, type: boolean, default: false }
+    belongsTo:
+      - users
+      - organizations
+    policies:
+      read:
+        - access: public
+      create:
+        - access: public
+      update:
+        - access: restricted
+      delete:
+        - { access: public }
+# 项目表
+  projects:
+    properties:
+      - {name: name, type: string, validation: { required: true } }
+      - {name: identifier, type: string, validation: { required: true } }
+      - {name: description, type: string }
+      - {name: projectLead, type: string }
+      - {name: startTime, type: date }
+      - {name: endTime, type: date }
+      - {name: members, type: string}
+      - { name: priority, type: choice, options: { values: [low, medium, high, urgent] } }
+      - { name: status, type: choice, options: { values: [todo, inProgress, done, blocked, cancelled, closed] } }
+    belongsTo:
+      - pointsFormulas
+    policies:
+      read:
+        - access: public
+      create:
+        - access: public
+      update:
+        - access: public
+      delete:
+        - access: public
+# 任务表
+  tasks:
+    properties:
+      - { name: title, type: string, validation: { required: true } }
+      - { name: taskType, type: choice, options: { values: [task, bug] } }
+      - { name: assignee, type: string }
+      - { name: startTime, type: date, validation: { required: true } }
+      - { name: endTime, type: date, validation: { required: true } }
+      - { name: priority, type: choice, options: { values: [low, medium, high, urgent] } }
+      - { name: status, type: choice, options: { values: [todo, inProgress, done, blocked, cancelled, closed] } }
+      - { name: description, type: string }
+      - { name: parentTaskId, type: string}
+      - { name: subtaskIds, type: string }
+      - { name: progress, type: number, default: 0 }
+      - { name: icon, type: string }
+      - { name: attachments, type: string}
+    belongsTo:
+      - projects
+      - users
+    policies:
+      read:
+        - access: public
+      create:
+        - access: public
+      update:
+        - access: public
+      delete:
+        - { access: restricted, allow: users, condition: self }
+
+
+# 任务历史记录实体 📝
+  taskHistories:
+    properties:
+      - { name: taskId, type: string, validation: { required: true } }
+      - { name: action, type: choice, options: { values: [create, update, assign, statusChange, priorityChange, addComment, delete] }, validation: { required: true } }
+      - { name: description, type: text }
+      - { name: comment, type: richText }
+      - { name: commentImages, type: image }
+      - { name: createdTime, type: timestamp}
+    belongsTo:
+      - tasks
+      - users
+    policies:
+      read:
+        - access: public
+      create:
+        - access: public
+      update:
+        - access: restricted
+      delete:
+        - access: restricted
+
+  # 积分公式实体 📊
+  pointsFormulas:
+    properties:
+      - { name: name, type: string, validation: { required: true } }
+      - { name: description, type: text }
+      - { name: formula, type: text, validation: { required: true } }
+      - { name: isActive, type: boolean, default: true }
+      - { name: createdBy, type: string, validation: { required: true } }
+    belongsTo:
+      - users
+    policies:
+      read:
+        - access: public
+      create:
+        - access: public
+      update:
+        - access: public
+      delete:
+        - access: public
+
+endpoints:
+  cascade:
+    description: 级联删除数据
+    path: /cascade/:table/:id
+    method: DELETE
+    handler: cascade
+    policies:
+      - { access: restricted, allow: users, condition: self }
